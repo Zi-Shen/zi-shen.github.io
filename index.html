@@ -88,6 +88,51 @@ footer { display: flex; justify-content: space-between; padding: 8px 0 40px; fon
   h2 { font-size: 22px; }
   section { margin-bottom: 40px; }
 }
+
+#publications article {
+  grid-template-columns: 128px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+}
+.paper-figure {
+  width: 100%;
+  height: 112px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.arxiv {
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.arxiv::after {
+  content: "";
+  display: inline-block;
+  width: .75em;
+  height: .75em;
+  margin-left: .28em;
+  background: currentColor;
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 10 10 2M3.5 2H10v6.5'/%3E%3C/svg%3E");
+  -webkit-mask: var(--arrow) center / contain no-repeat;
+  mask: var(--arrow) center / contain no-repeat;
+}
+@media (max-width: 760px) {
+  #publications article {
+    display: grid;
+    grid-template-columns: clamp(76px, 19vw, 120px) minmax(0, 1fr);
+    gap: 12px 16px;
+  }
+  .paper-figure { height: auto; max-height: 110px; align-self: start; margin-top: 5px; }
+  .arxiv { grid-column: 2; justify-self: start; }
+  #publications time { display: inline; margin: 0; }
+}
+@media (max-width: 420px) {
+  #publications article { grid-template-columns: 1fr auto; }
+  #publications article > div { grid-column: 1 / -1; grid-row: 2; }
+  .paper-figure { width: 96px; height: 80px; margin: 0; }
+  .arxiv { grid-row: 1; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print {
   nav, footer, .portrait { display: none; }
@@ -112,18 +157,34 @@ footer { display: flex; justify-content: space-between; padding: 8px 0 40px; fon
 </header>
 
 <section id="publications"><h2>Publications &amp; preprints</h2>
-<article><time datetime="2026">2026</time><div><h3>Unbounded separation between definite and indefinite causal order in finite-dimensional quantum metrology</h3>
+<article>
+  <img class="paper-figure" src="images/papers/2610.01462.webp" alt="Geometric phase enclosed by two paths in a finite-dimensional phase space" loading="lazy">
+  <div><h3>Unbounded separation between definite and indefinite causal order in finite-dimensional quantum metrology</h3>
 <p>Yanglin Hu<sup>*</sup>, <strong>Zi-Shen Li</strong><sup>*</sup>, Giulio Chiribella, and Yuxiang Yang</p>
-<p class="links"><span class="tag">Preprint</span><a href="https://arxiv.org/abs/2610.01462">arXiv:2610.01462</a></p></div></article>
-<article><time datetime="2026">2026</time><div><h3>Quantum Mpemba effect in non-equilibrium quantum thermometry</h3>
+<p class="links"><time datetime="2026">2026</time><span class="tag">Preprint</span></p></div>
+  <a class="arxiv" href="https://arxiv.org/abs/2610.01462">arXiv:2610.01462</a>
+</article>
+<article>
+  <img class="paper-figure" src="images/papers/2604.14740.webp" alt="Two thermalization trajectories approaching equilibrium at different rates" loading="lazy">
+  <div><h3>Quantum Mpemba effect in non-equilibrium quantum thermometry</h3>
 <p><strong>Zi-Shen Li</strong> and Yuxiang Yang</p>
-<p class="links"><span class="tag">Accepted in <i>npj Quantum Information</i></span><a href="https://arxiv.org/abs/2604.14740">arXiv:2604.14740</a></p></div></article>
-<article><time datetime="2026">2026</time><div><h3>Barren plateaus beyond observable concentration</h3>
+<p class="links"><time datetime="2026">2026</time><span class="tag">Accepted in <i>npj Quantum Information</i></span></p></div>
+  <a class="arxiv" href="https://arxiv.org/abs/2604.14740">arXiv:2604.14740</a>
+</article>
+<article>
+  <img class="paper-figure" src="images/papers/2603.18479.webp" alt="Light cone illustrating information loss in a variational quantum circuit" loading="lazy">
+  <div><h3>Barren plateaus beyond observable concentration</h3>
 <p><strong>Zi-Shen Li</strong>, Bujiao Wu, Xiao-Wei Li, and Man-Hong Yung</p>
-<p class="links"><span class="tag">Preprint</span><a href="https://arxiv.org/abs/2603.18479">arXiv:2603.18479</a></p></div></article>
-<article><time datetime="2025">2025</time><div><h3>Recovering optimal precision in quantum sensing with time domain imperfections</h3>
+<p class="links"><time datetime="2026">2026</time><span class="tag">Preprint</span></p></div>
+  <a class="arxiv" href="https://arxiv.org/abs/2603.18479">arXiv:2603.18479</a>
+</article>
+<article>
+  <img class="paper-figure" src="images/papers/2409.04223.webp" alt="Clock uncertainty causes the actual elapsed time to differ from the time set by the experimenter" loading="lazy">
+  <div><h3>Recovering optimal precision in quantum sensing with time domain imperfections</h3>
 <p><strong>Zi-Shen Li</strong><sup>*</sup>, Xinyue Long<sup>*</sup>, Xiaodong Yang, Dawei Lu, and Yuxiang Yang</p>
-<p class="links"><a href="https://doi.org/10.1103/xbrk-357g"><i>Physical Review A</i> <b>112</b>, L030401 (2025)</a><a href="https://arxiv.org/abs/2409.04223">arXiv:2409.04223</a><a href="posters/nonMarkov-poster.pdf">Poster</a></p></div></article>
+<p class="links"><time datetime="2025">2025</time><a href="https://doi.org/10.1103/xbrk-357g"><i>Physical Review A</i> <b>112</b>, L030401</a><a href="posters/nonMarkov-poster.pdf">Poster</a></p></div>
+  <a class="arxiv" href="https://arxiv.org/abs/2409.04223">arXiv:2409.04223</a>
+</article>
 </section>
 
 <section id="talks"><h2>Talks</h2>
