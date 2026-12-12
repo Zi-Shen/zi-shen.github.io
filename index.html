@@ -46,7 +46,7 @@ h1 { font-size: clamp(38px, 6vw, 52px); font-weight: 600; letter-spacing: -.025e
 h1::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 14px; border-radius: 2px; background: var(--accent); }
 header p { margin: 0 0 12px; max-width: 58ch; }
 .contact { margin: 20px 0 0; font-size: 15px; color: var(--muted); }
-.contact a { margin-right: 18px; }
+.contact a { display: inline-block; white-space: nowrap; margin-right: 18px; }
 
 .portrait { margin: 0; }
 .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 64%; border-radius: 10px; }
@@ -80,8 +80,15 @@ footer { display: flex; justify-content: space-between; padding: 8px 0 40px; fon
   nav { padding: 20px 0; }
   h3 { font-size: 18.5px; }
   header { grid-template-columns: 1fr; gap: 28px; padding: 16px 0 44px; }
-  .portrait { order: -1; width: 160px; }
-  .portrait figcaption { text-align: left; }
+  body:not(.milk) header { grid-template-columns: minmax(0, 1fr) clamp(80px, 24vw, 120px); gap: 0 12px; }
+  body:not(.milk) header > div:first-child { display: contents; }
+  body:not(.milk) h1 { grid-area: 1 / 1; font-size: clamp(31px, 9vw, 46px); margin: 0; }
+  body:not(.milk) .portrait { grid-area: 1 / 2; }
+  body:not(.milk) figcaption { margin-top: 3px; font-size: 12px; }
+  body:not(.milk) header p { grid-column: 1 / -1; }
+  body:not(.milk) header p:first-of-type { margin-top: 18px; }
+  body:not(.milk) .contact { display: grid; grid-template-columns: auto 1fr; gap: 4px 8px; }
+  body:not(.milk) .contact a { grid-column: 2; justify-self: start; margin: 0; }
   article { display: block; padding: 18px 0; }
   time, .label { display: block; margin-bottom: 2px; }
   nav { gap: 20px; }
@@ -141,7 +148,7 @@ footer { display: flex; justify-content: space-between; padding: 8px 0 40px; fon
   article { break-inside: avoid; padding: 8pt 0; }
   h2 { break-after: avoid; }
 }
-</style><link rel="stylesheet" href="frog.css">
+</style><link rel="stylesheet" href="frog.css?v=2">
 <script defer src="frog.js?v=5"></script></head>
 <body id="top">
 <nav aria-label="Main">

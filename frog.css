@@ -25,9 +25,9 @@
   .milk h3 {font-weight:600}
   .milk a {text-decoration-color:#f7bd26;text-decoration-thickness:2px}
   .milk a:hover {text-decoration-color:currentColor}
-  .milk .contact {font-size:0}
-  .milk .contact a {display:table; font-size:16px;margin-top:6px;font-weight:600}
-  .milk .contact a:before {content:'✉'; display:inline-block;margin-right:10px}
+  .milk .contact {font-size:0;max-width:none}
+  .milk .contact a {display:flex;align-items:center;gap:10px;width:fit-content;font-size:16px;margin:6px 0 0;font-weight:600}
+  .milk .contact a:before {content:'✉';flex:none}
   .milk .portrait {position:absolute;right:1%;bottom:9%;width:12%;padding:8px;background:#fffef6;box-shadow:1px 4px 13px #50320936;transform:rotate(8deg);transition:transform .3s}
   .milk .portrait:hover {transform:rotate(-3deg) scale(1.4)}
   .milk .portrait img {border-radius:0}
