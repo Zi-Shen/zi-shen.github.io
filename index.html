@@ -141,9 +141,17 @@ footer { display: flex; justify-content: space-between; padding: 8px 0 40px; fon
   article { break-inside: avoid; padding: 8pt 0; }
   h2 { break-after: avoid; }
 }
-</style></head>
+</style><link rel="stylesheet" href="frog.css">
+<script defer src="frog.js?v=5"></script></head>
 <body id="top">
-<nav aria-label="Main"><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#reviewing">Reviewing</a><a href="#teaching">Teaching</a></nav>
+<nav aria-label="Main">
+<button id="mode" type="button" aria-label="Naiwa" aria-pressed="false" title="Naiwa">
+<svg width="32" height="26" viewBox="0 0 32 26" aria-hidden="true">
+<path d="M2 19Q1 12 5 10C3 1 13 1 15 6H17C20 1 29 2 27 10Q32 15 30 20C27 26 4 26 2 19Z" fill="#ffda67" stroke="#304d39" stroke-width="1.4"/>
+<g fill="#98bc71"><circle cx="10" cy="9" r="4"/><circle cx="22" cy="9" r="4"/></g>
+<g fill="#122c20"><circle cx="10" cy="9" r="2.3"/><circle cx="22" cy="9" r="2.3"/></g>
+<path d="M12 15Q16 16 20 15" fill="none" stroke="#312610" stroke-linecap="round" stroke-width="1.5"/></svg>
+<span>Naiwa</span></button><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#reviewing">Reviewing</a><a href="#teaching">Teaching</a></nav>
 
 <main>
 <header>
@@ -152,6 +160,18 @@ footer { display: flex; justify-content: space-between; padding: 8px 0 40px; fon
     <p>I am currently a PhD student at <i>The University of Hong Kong</i>, working with Yuxiang Yang in the <a href="https://qici.weebly.com/zishen-li.html"><i>Quantum Information and Computation Initiative</i></a>.</p>
     <p>I am interested in quantum information theory and computational complexity. My specific interests include indefinite causal order, quantum learning, and quantum metrology and sensing.</p>
     <p class="contact">Email: <a href="mailto:zishen@connect.hku.hk">zishen@connect.hku.hk</a> <a href="mailto:zi-shen@outlook.com">zi-shen@outlook.com</a></p>
+  </div>
+  <div id="lab" hidden>
+    <svg viewBox="0 0 440 440" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6">
+        <path d="M48 89q24 2 32 25l-10-6m10 6 2-12M342 63l53-13m-47 26 43-11"/>
+        <path d="M30 315l32-15 25 24-25 31-32-40 57 9m-25-24v55"/>
+        <g fill="#ffcf46"><circle cx="30" cy="315" r="5"/><circle cx="62" cy="300" r="5"/><circle cx="87" cy="324" r="5"/><circle cx="62" cy="355" r="5"/></g>
+        <path stroke="#ffbe25" stroke-width="6" d="M288 64l5-17m9 24 15-13m-7 25 14-2"/>
+      </g>
+      <text x="22" y="78">|ψ⟩</text><text x="338" y="46" transform="rotate(-12 338 46)">Δφ ≈ 1/N</text>
+    </svg>
+    <button id="frog" type="button" aria-label="Make the milk frog flip" title="Drag to wobble · Click to flip"><canvas width="640" height="640"></canvas></button>
   </div>
   <figure class="portrait"><img alt="Zi-Shen Li smiling beside a terracotta warrior figure" width="1152" height="1536" src="images/portrait.jpg"><figcaption>The right one.</figcaption></figure>
 </header>
@@ -218,5 +238,6 @@ footer { display: flex; justify-content: space-between; padding: 8px 0 40px; fon
 </section>
 </main>
 
+<aside class="frog-credit"><a href="https://skfb.ly/pPPIz">奶蛙</a> by Bu-Ji-Bo-Pu-Bu-Xiao · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Base removed, recoloured and animated for this site.</aside>
 <footer><span>© 2026 Zi-Shen Li</span><a href="#top">Back to top ↑</a></footer>
 </body></html>
