@@ -75,6 +75,7 @@ pre { overflow:auto }
 @media(max-width:500px){ .archive li { grid-template-columns:1fr; gap:3px } }
 @media screen and (min-width:900px) {
   body { width:min(100% - 80px, 960px); font-size:clamp(19px,1.6vw,21px) }
+  article > p, .references li { text-align:justify; text-align-last:start }
   .archive { width:min(100% - 80px,1120px); font-size:clamp(18px,1.6vw,20px) }
   nav { font-size:clamp(16px,1.4vw,17.5px) }
   h1 { font-size:2.15em }
@@ -88,12 +89,14 @@ pre { overflow:auto }
 .contents a:hover, .contents a[aria-current] { color:var(--accent) }
 .contents a[aria-current] { box-shadow:-2px 0 var(--accent); font-weight:600 }
 @media screen and (min-width:1100px) {
-  body:has(.contents) { width:min(100% - 80px, 1480px) }
+  body:has(.contents) { --sidebar:clamp(240px, 21vw, 300px); width:min(100% - 80px, 1560px) }
+  .contents { font-size:clamp(18px, 1.35vw, 20px) }
+  .contents summary { font-size:1.2em }
   body:has(.contents) > nav, body:has(.contents) main {
-    margin-left:clamp(216px, 18vw, 260px); max-width:960px;
+    margin-left:var(--sidebar); max-width:960px;
   }
   article:has(.contents) { position:relative; display:flow-root }
-  .contents { position:absolute; right:100%; top:0; bottom:0; width:clamp(216px,18vw,260px); padding-right:32px; margin:0 }
+  .contents { position:absolute; right:100%; top:0; bottom:0; width:var(--sidebar); padding-right:32px; margin:0 }
   .contents details { position:sticky; top:36px; max-height:calc(100vh - 72px); overflow:auto }
   .contents summary { display:block; cursor:default; pointer-events:none; color:var(--text); margin-bottom:6px }
   .contents summary::-webkit-details-marker { display:none }
