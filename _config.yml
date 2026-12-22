@@ -1,0 +1,10 @@
+collections:
+  essays:
+    output: true
+    permalink: /writing/:name/
+defaults:
+  - scope:
+      path: ""
+      type: essays
+    values:
+      layout: writing

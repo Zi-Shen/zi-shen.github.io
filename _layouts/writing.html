@@ -1,0 +1,104 @@
+---
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }} · Zi-Shen Li</title>
+<link rel="canonical" href="https://zi-shen.github.io{{ page.url }}">
+<meta name="description" content="{{ page.description | default: page.title | escape }}">
+<!-- Nunito Sans is only a fallback for systems without Avenir (Windows, Android, Linux). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,500;1,6..12,400&display=swap">
+<style>
+/* Classic Avenir cuts sit between Avenir Next Regular and Medium:
+   Roman is a little heavier than Next Regular, Medium a little lighter than Next Medium. */
+@font-face { font-family: "Site Avenir"; font-weight: 400; font-style: normal; src: local("Avenir-Roman"), local("Avenir Roman"); }
+@font-face { font-family: "Site Avenir"; font-weight: 400; font-style: italic; src: local("Avenir-Oblique"), local("Avenir Oblique"); }
+@font-face { font-family: "Site Avenir"; font-weight: 500; font-style: normal; src: local("Avenir-Medium"), local("Avenir Medium"); }
+@font-face { font-family: "Site Avenir"; font-weight: 500; font-style: italic; src: local("Avenir-MediumOblique"), local("Avenir Medium Oblique"); }
+@font-face { font-family: "Site Avenir"; font-weight: 600; font-style: normal; src: local("AvenirNext-DemiBold"), local("Avenir Next Demi Bold"); }
+:root {
+  --bg: #fbfaf7;
+  --text: #1f2933;
+  --muted: #66707a;
+  --accent: #2a5d9f;
+  --c: var(--accent);
+  --line: #e3e2dc;
+  --font: "Site Avenir", "Avenir Next", Avenir, "Nunito Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0 auto;
+  width: min(100% - 40px, 720px);
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.65 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--c); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); transition: text-decoration-color .15s; }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 28px 0; font-size: 15px; }
+nav a { color: var(--muted); }
+
+
+body { padding-bottom:4rem }
+header { text-align:center; margin:1.5rem 0 3rem; color:var(--muted) }
+h1,h2,h3 { line-height:1.3; text-wrap:balance; font-weight:600; break-after:avoid }
+h1 { font-size:clamp(28px,5vw,38px); color:var(--text); letter-spacing:-.025em; margin:0 0 12px }
+h2 { font-size:1.42em; color:var(--accent); margin:1.7em 0 .65em }
+h3 { font-size:1.14em; margin:1.45em 0 .55em }
+p { margin:0; text-align:left; -webkit-hyphens:auto; hyphens:auto; orphans:3; widows:3 }
+p+p { text-indent:1.5em }
+strong { font-weight:600 }
+sup { line-height:0 }
+.references { list-style:none; padding:0 }
+.references li { padding-left:2em; margin:0 0 1em; break-inside:avoid }
+.references li span { display:inline-block; width:2em; margin-left:-2em; color:var(--muted) }
+li:target { background:#e8eef5 }
+[id] { scroll-margin-top:1em }
+@media(max-width:540px){body{font-size:16px} header{margin:1em 0 2em}}
+@media print { nav{display:none} body{width:auto;background:white;font-size:11pt} }
+
+.archive { width:min(100% - 40px, 820px) }
+.archive h1 { text-align:left; margin:24px 0; font-size:clamp(34px,6vw,44px) }
+.archive h1::after { content:""; display:block; width:56px; height:4px; margin-top:10px; border-radius:2px; background:var(--accent) }
+.archive ul { list-style:none; padding:0; border-top:1px solid var(--line) }
+.archive li { display:grid; grid-template-columns:7.5em 1fr; align-items:baseline; padding:16px 0; border-bottom:1px solid var(--line) }
+.archive time { color:var(--muted); font-variant-numeric:tabular-nums }
+.archive li a { font-size:1.15em; font-weight:500; justify-self:start }
+main { overflow-wrap:anywhere }
+main img { max-width:100%; height:auto }
+pre { overflow:auto }
+@media(max-width:500px){ .archive li { grid-template-columns:1fr; gap:3px } }
+@media screen and (min-width:900px) {
+  body { width:min(100% - 80px, 960px); font-size:clamp(19px,1.6vw,21px) }
+  .archive { width:min(100% - 80px,1120px); font-size:clamp(18px,1.6vw,20px) }
+  nav { font-size:clamp(16px,1.4vw,17.5px) }
+  h1 { font-size:2.15em }
+  header { margin:1rem 0 2.2rem; font-size:.95em }
+}
+</style></head>
+<body{% if page.archive %} class="archive"{% endif %}>
+<nav aria-label="Main">
+  <a href="/">Zi-Shen Li</a>
+  {% if page.archive %}<a href="/#publications">Publications</a>{% else %}<a href="/writing/">Writing</a>{% endif %}
+  {% if page.references %}<a href="#references">References</a>{% endif %}
+</nav>
+<main>
+{% if page.archive %}
+  {{ content }}
+{% else %}
+<article>
+<header>
+  <h1>{{ page.title | escape }}</h1>
+  Zi-Shen Li<br>{% if page.affiliation %}{{ page.affiliation | escape }}<br>{% endif %}
+  <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+</header>
+{{ content }}
+</article>
+{% endif %}
+</main>
+</body></html>
