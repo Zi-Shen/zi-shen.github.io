@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Research Statement · Zi-Shen Li</title>
+<!-- Nunito Sans is only a fallback for systems without Avenir (Windows, Android, Linux). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,500;1,6..12,400&display=swap">
+<style>
+/* Classic Avenir cuts sit between Avenir Next Regular and Medium:
+   Roman is a little heavier than Next Regular, Medium a little lighter than Next Medium. */
+@font-face { font-family: "Site Avenir"; font-weight: 400; font-style: normal; src: local("Avenir-Roman"), local("Avenir Roman"); }
+@font-face { font-family: "Site Avenir"; font-weight: 400; font-style: italic; src: local("Avenir-Oblique"), local("Avenir Oblique"); }
+@font-face { font-family: "Site Avenir"; font-weight: 500; font-style: normal; src: local("Avenir-Medium"), local("Avenir Medium"); }
+@font-face { font-family: "Site Avenir"; font-weight: 500; font-style: italic; src: local("Avenir-MediumOblique"), local("Avenir Medium Oblique"); }
+@font-face { font-family: "Site Avenir"; font-weight: 600; font-style: normal; src: local("AvenirNext-DemiBold"), local("Avenir Next Demi Bold"); }
+:root {
+  --bg: #fbfaf7;
+  --text: #1f2933;
+  --muted: #66707a;
+  --accent: #2a5d9f;
+  --c: var(--accent);
+  --line: #e3e2dc;
+  --font: "Site Avenir", "Avenir Next", Avenir, "Nunito Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0 auto;
+  width: min(100% - 40px, 820px);
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.65 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--c); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); transition: text-decoration-color .15s; }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+nav { display: flex; justify-content: flex-end; gap: 28px; padding: 28px 0; font-size: 15px; }
+nav a { color: var(--muted); }
+
+
+body { width:min(100% - 40px, 720px); padding-bottom:4rem }
+nav { justify-content:space-between; flex-wrap:wrap; gap:10px }
+header { text-align:center; margin:1.5rem 0 3rem; color:var(--muted) }
+h1,h2,h3 { line-height:1.3; text-wrap:balance; font-weight:600; break-after:avoid }
+h1 { font-size:clamp(28px,5vw,38px); color:var(--text); letter-spacing:-.025em; margin:0 0 12px }
+h2 { font-size:1.42em; color:var(--accent); margin:1.7em 0 .65em }
+h3 { font-size:1.14em; margin:1.45em 0 .55em }
+p { margin:0; text-align:justify; -webkit-hyphens:auto; hyphens:auto; orphans:3; widows:3 }
+p+p { text-indent:1.5em }
+strong { font-weight:600 }
+sup { line-height:0 }
+ol { list-style:none; padding:0 }
+li { padding-left:2em; margin:0 0 1em; break-inside:avoid }
+li span { display:inline-block; width:2em; margin-left:-2em; color:var(--muted) }
+li:target { background:#e8eef5 }
+[id] { scroll-margin-top:1em }
+@media(max-width:540px){body{font-size:16px} header{margin:1em 0 2em}}
+@media print { nav{display:none} body{width:auto;background:white;font-size:11pt} }
+</style></head>
+<body>
+<nav aria-label="Main"><a href="../">Zi-Shen Li</a><a href="#references">References</a></nav>
+<main><article>
+<header><h1>My Research Statement</h1>
+Zi-Shen Li<br>The University of Hong Kong<br><time datetime="2026-12-22">December 22, 2026</time></header>
+<h2 id="section-1">1 My research to date</h2>
+<p>I have spent most of my PhD studying quantum metrology, particularly its connections with thermodynamics, non-Markovian dynamics and indefinite causal order. More recently, I have been asking how much computation it takes to learn from a quantum system.</p>
+<p>Along the way, I have had the pleasure of working with many wonderful mentors and collaborators, including <a href="https://yangyx09.github.io/">Yuxiang Yang</a>, <a href="https://www.cs.hku.hk/people/academic-staff/giulio/">Giulio Chiribella</a>, <a href="https://heentong.github.io/">Entong He</a>, <a href="https://yanglin97.github.io/">Yanglin Hu</a>, <a href="https://arxiv.org/abs/2603.18479">Xiao-Wei Li</a>, <a href="https://spinq.com.cn/">Xinyue Long</a>, <a href="https://www.sustech.edu.cn/en/faculties/ludawei.html">Dawei Lu</a>, <a href="https://sziqa.ac.cn/en/category/1086/detail/7208">Bujiao Wu</a>, <a href="https://scholar.google.com/citations?user=ArBdHZQAAAAJ&amp;hl=zh-CN">Xiaodong Yang</a>, and <a href="https://scholar.google.com/citations?user=vjRoj1gAAAAJ&amp;hl=en">Man-Hong Yung</a>. I look forward to new collaborations in the years ahead.</p>
+<h3>Physical resources for quantum metrology</h3>
+<p>In my first two years as a PhD student, my collaborators and I asked how knowledge of a probe's environment could improve the precision of a measurement. In one of my first projects&nbsp;<a href="#ref-1">[1]</a>, we exploited the memory of the environment to recover nearly optimal precision in frequency estimation even when we could not time our control pulses accurately. In quantum thermometry&nbsp;<a href="#ref-2">[2]</a>, we asked which probes make the best thermometers when we have very little time to let them thermalize. In the model we studied, we found that the optimal probes typically also exhibit the quantum Mpemba effect.</p>
+<p>I later asked how much precision we could gain by controlling the order in which a probe encounters different processes&nbsp;<a href="#ref-3">[3]</a>. We showed that indefinite causal order can offer an unbounded advantage in precision even for finite-dimensional systems.</p>
+<p>What I took away from these projects was a common way of thinking about quantum metrology and learning. Whether we want to estimate a temperature or learn an entire quantum process, we have considerable freedom in how we prepare a probe, control its evolution and measure it. Much of my work had gone into understanding how best to use this freedom. I had given far less thought to how much computation it would cost us.</p>
+<h3>The computational cost of learning quantum processes</h3>
+<p>This led to my favorite project so far&nbsp;<a href="#ref-4">[4]</a>. Given a fixed number of uses of an unknown process, we asked how much computation is necessary to learn a property of it to a prescribed accuracy.</p>
+<p>One distinction I find particularly useful is whether we can spread a computational cost over many uses of the process. For instance, we may prepare an expensive probe just once and let it accumulate a phase over many queries. In contrast, some control operations have to be performed over and over again. We identified conditions under which this repeated cost is unavoidable and derived a trade-off between the number of gates and the number of queries. We also proved lower bounds on the complexity of preparing sensitive probes and of extracting an estimate from measurement outcomes.</p>
+<h2 id="section-2">2 My future research</h2>
+<p>I sometimes wish I had started thinking about computational costs earlier in my PhD. Each stage of a learning protocol now seems to me to deserve a research program of its own. In the coming years, I want to understand <strong>when the precision limits we have established in quantum learning and metrology can be attained by computationally efficient algorithms.</strong></p>
+<p>One reason I find this question so appealing is that it reopens problems I used to think of as solved. Suppose we know exactly how many queries are necessary and sufficient to learn a quantum process. We may even know the optimal measurement explicitly. If implementing that measurement or interpreting its outcomes takes exponential time, I would still like to know what we can learn with a polynomial amount of computation. I think this question will become increasingly important as we start to design experiments with access to fault-tolerant quantum computers.</p>
+<p>I would like to approach these problems from both sides. Most of my recent work has been on <strong>lower bounds</strong>. What I enjoy about proving a lower bound is having to understand what all successful protocols must have in common, even when they look very different from one another. In our work on probe preparation, for example, we had to show that <em>every</em> probe a circuit in a given class could prepare would fall short of a polynomial quantum enhancement. I would like to develop similar techniques for understanding the complexity of quantum measurements and of the computation that follows them.</p>
+<p>On the <strong>algorithmic side</strong>, I am particularly interested in what a quantum computer can do for a physicist who wants to learn something about a quantum system. One of the most intriguing lessons of our recent work was that learning can be as hard as breaking codes&nbsp;<a href="#ref-4">[4]</a>. In an instantaneous quantum polynomial-time (IQP) experiment, estimating a phase from the outcomes of a statistically optimal measurement can be at least as hard as Learning with Errors. This result alone gives us no quantum speedup. It did, however, leave me wondering how often an apparently simple estimation problem conceals a computational problem for which we <em>do</em> have a good quantum algorithm. I would like to look for such examples and understand which features of the underlying physics make the speedup possible.</p>
+<p>Looking back, I see two quite different ways in which advances in AI shaped our recent works. The first influence came from the accelerating pace of progress in the broader research community. Our lower bound on probe preparation grew out of OpenAI's work on Moore's conjecture about the complexity of computing parity in QAC<sup>0</sup>&nbsp;<a href="#ref-4">[4]</a>. When we read the proof, we were interested in a rather different question. What could the argument tell us about the correlations a shallow circuit can create among a large number of sensors? Working through that proof together eventually led us to our metrological lower bound. It made me wonder how many other results in circuit complexity have consequences for physics that we have yet to recognize.</p>
+<p>The second came from using AI in my own research. In the IQP estimation problem&nbsp;<a href="#ref-4">[4]</a>, we noticed a resemblance between the structure of our measurement data and a problem in cryptography. Working interactively with AI helped us explore the connection and eventually establish a rigorous reduction. I found it particularly helpful at the stage when I was still learning enough about the other field to ask the right questions.</p>
+<p>I find the pace of these developments both exciting and unsettling. Yet, if anything, they have made me more ambitious about what I want to pursue in the coming years. Having spent much of my PhD studying the fundamental limits of quantum metrology, I have become increasingly eager to go one step further and understand how these limits can be approached in practice. I have always wondered what quantum computers will ultimately be useful for, and I would very much like to be part of the effort to find out. I believe that the intersection of quantum learning, metrology and computational complexity is a particularly promising place to look for answers. With the new tools at our disposal, I feel more confident than ever about taking on this challenge.</p>
+<h2 id="references">References</h2>
+<ol>
+<li id="ref-1"><span>[1]</span>Zi-Shen Li, Xinyue Long, Xiaodong Yang, Dawei Lu, and Yuxiang Yang, Recovering optimal precision in quantum sensing with time domain imperfections, <a href="https://doi.org/10.1103/xbrk-357g">Phys. Rev. A <strong>112</strong>, L030401</a> (2025). <a href="https://arxiv.org/abs/2409.04223">arXiv:2409.04223</a></li>
+<li id="ref-2"><span>[2]</span>Zi-Shen Li and Yuxiang Yang, Quantum Mpemba effect in non-equilibrium quantum thermometry, npj Quantum Information, accepted (2026). <a href="https://arxiv.org/abs/2604.14740">arXiv:2604.14740</a></li>
+<li id="ref-3"><span>[3]</span>Yanglin Hu, Zi-Shen Li, Giulio Chiribella, and Yuxiang Yang, Unbounded separation between definite and indefinite causal order in finite-dimensional quantum metrology (2026). <a href="https://arxiv.org/abs/2610.01462">arXiv:2610.01462</a></li>
+<li id="ref-4"><span>[4]</span>Zi-Shen Li, Entong He, and Yuxiang Yang, The computational cost of learning quantum processes (2026). <a href="https://arxiv.org/abs/2612.22786">arXiv:2612.22786</a></li>
+</ol></article></main></body></html>
