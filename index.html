@@ -182,6 +182,25 @@ footer { display: flex; justify-content: space-between; padding: 8px 0 40px; fon
 }
 .paper-figure--process { height: auto; clip-path: inset(1.2% 0 0); align-self: center; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media screen and (min-width: 900px) {
+  body:not(.milk) {
+    width: min(100% - 80px, 1120px);
+    font-size: clamp(18px, 1.6vw, 20px);
+    --detail-size: clamp(16px, 1.4vw, 17.5px);
+  }
+  body:not(.milk) header { grid-template-columns: minmax(0, 1fr) 26%; gap: 5%; }
+  body:not(.milk) nav { padding-top: 26px; gap: 1.8em; }
+  body:not(.milk) :is(nav, .contact, article p, #teaching dl) { font-size: var(--detail-size); }
+  body:not(.milk) :is(.arxiv, .portrait figcaption, footer, #publications > p) { font-size: .83em; }
+  body:not(.milk) h1 { font-size: 2.85em; }
+  body:not(.milk) h2 { font-size: 1.4em; }
+  body:not(.milk) h3 { font-size: 1.15em; }
+  body:not(.milk) #teaching h3 { font-size: 1.14em; }
+  body:not(.milk) article { grid-template-columns: 16% minmax(0, 1fr); }
+  body:not(.milk) #publications article { grid-template-columns: 14% minmax(0, 1fr) auto; gap: 2%; }
+  body:not(.milk) .paper-figure { height: 6.6em; }
+}
+
 @media print {
   nav, footer, .portrait { display: none; }
   body { width: 100%; background: #fff; }
@@ -226,7 +245,7 @@ footer { display: flex; justify-content: space-between; padding: 8px 0 40px; fon
 </header>
 
 <section id="publications"><h2>Publications &amp; preprints</h2>
-<p style="margin: 8px 0 0; font-size: 14px; color: var(--muted)"><sup>*</sup> Co-first authors</p>
+<p style="margin: 8px 0 0; font-size: var(--detail-size, 14px); color: var(--muted)"><sup>*</sup> Co-first authors</p>
 <article>
   <img class="paper-figure paper-figure--process" src="images/papers/2612.22786.webp?v=3" alt="Quantum circuit showing preparation, inter-query control, and readout" loading="lazy" decoding="async">
   <div><h3>The computational cost of learning quantum processes</h3>
